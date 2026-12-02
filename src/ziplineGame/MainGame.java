@@ -3,11 +3,24 @@ package ziplineGame;
 
 import java.util.Scanner;
 
+// -------------------------------------------------------------------------
+/**
+ * MainGame of game. Takes inputs and moves them into GameController for
+ * verification.
+ */
 public class MainGame
 {
     private String userInput;
     private boolean isRunning;
 
+    // ----------------------------------------------------------
+    /**
+     * The view of the game. Takes in user inputs and moves them into
+     * GameController for verification
+     * 
+     * @param controller
+     *            - the mediator
+     */
     public void run(GameController controller)
     {
         Scanner scanner = new Scanner(System.in);

@@ -13,6 +13,10 @@ import ziplineGame.Player;
 import ziplineGame.Queue;
 import ziplineGame.Rider;
 
+// -------------------------------------------------------------------------
+/**
+ * Test MainGame.java
+ */
 public class MainGameTest
     extends student.TestCase
 {
@@ -30,6 +34,10 @@ public class MainGameTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test bad input case of putting white spaces around menu choices
+     */
     public void testWhitespaceAroundMenuChoice()
     {
         String output = runGame(" 8 \n 1 \n 12 \n");
@@ -46,6 +54,10 @@ public class MainGameTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test input still works
+     */
     public void testEndOfInput()
     {
         String output = runGame("");
@@ -56,6 +68,10 @@ public class MainGameTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test exiting the game after a bad input (menu options should always work)
+     */
     public void testInvalidInputThenExit()
     {
         String output = runGame("hello\n12\n");
@@ -66,6 +82,10 @@ public class MainGameTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test that these inputs result in the correct expected result
+     */
     public void testEndOfInputAfterAction()
     {
         String output = runGame("8\n9\n");
@@ -106,15 +126,18 @@ public class MainGameTest
         }
     }
 
+
     /** Every invalid input from the scope is recoverable without scoring. */
     public void testAllMalformedMenuInputs()
     {
-        String output = runGame("\n   \n-1\n0\n13\n1.5\nnull\n999999999999999999999\n12\n");
+        String output =
+            runGame("\n   \n-1\n0\n13\n1.5\nnull\n999999999999999999999\n12\n");
         assertEquals(8, output.split("Invalid input\\.", -1).length - 1);
         assertTrue(output.contains("Thank you for playing!"));
         assertEquals(5.0, player.getRating(), 0.01);
         assertEquals("Test Rider", queue.peek().getName());
     }
+
 
     /** Inspection and decision commands survive without a selected rider. */
     public void testCommandsWithoutSelection()
@@ -125,6 +148,7 @@ public class MainGameTest
         assertEquals(5.0, player.getRating(), 0.01);
         assertEquals("Test Rider", queue.peek().getName());
     }
+
 
     /** Console item removal uses the model before evaluating acceptance. */
     public void testRemoveItemsAndAccept()
@@ -138,6 +162,7 @@ public class MainGameTest
         assertEquals(10.0, player.getRating(), 0.01);
         assertTrue(queue.isEmpty());
     }
+
 
     /** Rejecting an eligible rider is penalized through the console path. */
     public void testRejectEligibleRider()

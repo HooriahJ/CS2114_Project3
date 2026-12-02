@@ -8,7 +8,8 @@ public class Main
     /**
      * Starts a normal game, or a repeatable game when --demo is supplied.
      *
-     * @param args empty for random arrivals, or a single --demo option
+     * @param args
+     *            empty for random arrivals, or a single --demo option
      */
     public static void main(String[] args)
     {
@@ -31,14 +32,18 @@ public class Main
             queue.enqueue(new Rider("Ellis Items", 60, "Phone"));
             queue.enqueue(new Rider("Frankie Short", 47, "None"));
         }
-        GameController controller = new GameController(queue, priority, player,
+        GameController controller = new GameController(
+            queue,
+            priority,
+            player,
             demo ? new Random(2114) : new Random());
         controller.startGame();
         MainGame game = new MainGame();
         System.out.println("PAPA'S ZIPLINERIA");
         if (demo)
         {
-            System.out.println("Demo: three priority riders and three regular riders.");
+            System.out.println(
+                "Demo: three priority riders and three regular riders.");
         }
         game.run(controller);
     }

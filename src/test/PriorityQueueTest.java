@@ -3,6 +3,10 @@ package test;
 import ziplineGame.PriorityQueue;
 import ziplineGame.Rider;
 
+// -------------------------------------------------------------------------
+/**
+ * Test queue for priority riders
+ */
 public class PriorityQueueTest
     extends student.TestCase
 {
@@ -16,6 +20,10 @@ public class PriorityQueueTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test enqueue with bad inputs
+     */
     public void testEnqueue()
     {
         assertTrue(queue.enqueue(rider));
@@ -24,6 +32,10 @@ public class PriorityQueueTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test dequeue on empty queues
+     */
     public void testDequeue()
     {
         assertFalse(queue.dequeue());
@@ -34,6 +46,10 @@ public class PriorityQueueTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test peek, make sure it does not remove the rider
+     */
     public void testPeek()
     {
         assertNull(queue.peek());
@@ -45,6 +61,10 @@ public class PriorityQueueTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * test isEmpty
+     */
     public void testIsEmpty()
     {
         assertTrue(queue.isEmpty());
@@ -53,6 +73,7 @@ public class PriorityQueueTest
         queue.dequeue();
         assertTrue(queue.isEmpty());
     }
+
 
     /** Interleaved insertions, emptying, and reuse retain FIFO order. */
     public void testInterleavedOrderAndReuse()

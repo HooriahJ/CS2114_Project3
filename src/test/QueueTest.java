@@ -1,22 +1,41 @@
 package test;
+
 import ziplineGame.Queue;
 import ziplineGame.Rider;
-public class QueueTest extends student.TestCase
+
+// -------------------------------------------------------------------------
+/**
+ * Test queue
+ */
+public class QueueTest
+    extends student.TestCase
 {
     private Queue queue;
     private Rider rider;
+
     public void setUp()
     {
         queue = new Queue();
         rider = new Rider("A B", 100, "None");
     }
-    
+
+
+    // ----------------------------------------------------------
+    /**
+     * Test attempting to enqueue riders. Attempt to enqueue null as bad input
+     */
     public void testEnqueue()
     {
         assertTrue(queue.enqueue(rider));
         assertFalse(queue.isEmpty());
         assertFalse(queue.enqueue(null));
     }
+
+
+    // ----------------------------------------------------------
+    /**
+     * Test dequeue. Attempt to dequeue on a empty queue.
+     */
     public void testDequeue()
     {
         assertFalse(queue.dequeue());
@@ -25,6 +44,13 @@ public class QueueTest extends student.TestCase
         assertTrue(queue.isEmpty());
         assertFalse(queue.dequeue());
     }
+
+
+    // ----------------------------------------------------------
+    /**
+     * Test peek. Make sure it returns the correct rider information and does
+     * not remove them from the queue
+     */
     public void testPeek()
     {
         assertNull(queue.peek());
@@ -34,6 +60,12 @@ public class QueueTest extends student.TestCase
         queue.enqueue(rider2);
         assertEquals(rider, queue.peek());
     }
+
+
+    // ----------------------------------------------------------
+    /**
+     * test isEmpty
+     */
     public void testIsEmpty()
     {
         assertTrue(queue.isEmpty());
@@ -42,6 +74,7 @@ public class QueueTest extends student.TestCase
         queue.dequeue();
         assertTrue(queue.isEmpty());
     }
+
 
     /** Interleaved insertions, emptying, and reuse retain FIFO order. */
     public void testInterleavedOrderAndReuse()

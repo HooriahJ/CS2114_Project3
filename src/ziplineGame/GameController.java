@@ -119,17 +119,25 @@ public class GameController
 
 
     /**
-     * Creates a game with supplied lines, for fixed scenarios and repeatable demos.
-     * Existing riders stay in their original FIFO order.
+     * Creates a game with supplied lines, for fixed scenarios and repeatable
+     * demos. Existing riders stay in their original FIFO order.
      *
-     * @param queue regular waiting line
-     * @param priorityQueue priority waiting line
-     * @param player player whose rating is tracked
-     * @param random random source for future arrivals
-     * @throws IllegalArgumentException if any collaborator is null
+     * @param queue
+     *            regular waiting line
+     * @param priorityQueue
+     *            priority waiting line
+     * @param player
+     *            player whose rating is tracked
+     * @param random
+     *            random source for future arrivals
+     * @throws IllegalArgumentException
+     *             if any collaborator is null
      */
-    public GameController(Queue queue, PriorityQueue priorityQueue,
-        Player player, Random random)
+    public GameController(
+        Queue queue,
+        PriorityQueue priorityQueue,
+        Player player,
+        Random random)
     {
         if (queue == null || priorityQueue == null || player == null
             || random == null)
@@ -386,8 +394,11 @@ public class GameController
             int index = random.nextInt(previousRiders.size());
             Rider previous = previousRiders.get(index);
             // Each visit owns its items and verification state independently.
-            rider = new Rider(previous.getName(), previous.getHeight(),
-                previous.getItems(), previous.hasPriority(),
+            rider = new Rider(
+                previous.getName(),
+                previous.getHeight(),
+                previous.getItems(),
+                previous.hasPriority(),
                 previous.hasFakePriorityPass());
         }
         else
@@ -423,8 +434,8 @@ public class GameController
     /**
      * Applies the rating consequence of the player's decision on the front
      * rider: +RATING_GAIN if it matches correctChoice(), -RATING_LOSS if not.
-     * Scores a selected rider only once. Call before serveNextRider(), since
-     * it judges the selected rider. processDecision does both in order.
+     * Scores a selected rider only once. Call before serveNextRider(), since it
+     * judges the selected rider. processDecision does both in order.
      *
      * @param accepted
      *            true if the player accepted the rider, false if rejected
@@ -466,8 +477,8 @@ public class GameController
     // ----------------------------------------------------------
     /**
      * One full turn: judge the decision, update the rating, remove the front
-     * rider, without adding another arrival. The view calls only this, so
-     * it cannot get the order of those steps wrong.
+     * rider, without adding another arrival. The view calls only this, so it
+     * cannot get the order of those steps wrong.
      *
      * @param accept
      *            true if the player accepted the rider, false if rejected
@@ -608,6 +619,7 @@ public class GameController
 
     /**
      * Checks the selected priority rider without removing them.
+     * 
      * @return feedback describing a missing, fake, or verified pass
      */
     public String verifyFrontPriority()
@@ -699,6 +711,7 @@ public class GameController
 
     /**
      * Selects the first priority rider without removing them.
+     * 
      * @return false if empty or a scored rider still needs removal
      */
     public boolean helpPriorityQueue()
@@ -717,6 +730,7 @@ public class GameController
 
     /**
      * Selects the first regular rider without removing them.
+     * 
      * @return false if empty or a scored rider still needs removal
      */
     public boolean helpRegularQueue()
@@ -750,6 +764,8 @@ public class GameController
 
         return priorityQueue.isEmpty();
     }
+
+
     /**
      * @return whether a rider is selected for inspection or a decision
      */

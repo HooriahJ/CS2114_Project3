@@ -2,6 +2,10 @@ package test;
 
 import ziplineGame.Player;
 
+// -------------------------------------------------------------------------
+/**
+ * test Player.java
+ */
 public class PlayerTest
     extends student.TestCase
 {
@@ -13,12 +17,20 @@ public class PlayerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Check get rating. Margin of 0.01 error because of doubles
+     */
     public void testGetRating()
     {
         assertEquals(5.0, player.getRating(), 0.01);
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test player constructor to make sure the initial rating is set correctly
+     */
     public void testConstructor()
     {
         Player positive = new Player(10.0);
@@ -33,6 +45,10 @@ public class PlayerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test setting rating. Attempts positive, negative, decimals, and zero
+     */
     public void testSetRating()
     {
         assertTrue(player.setRating(10.0));
@@ -49,17 +65,22 @@ public class PlayerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Set rating to the same rating. Check that the rating is still the same
+     */
     public void testSetSameRating()
     {
         assertTrue(player.setRating(5.0));
         assertEquals(5.0, player.getRating(), 0.01);
     }
 
+
     /** Invalid numeric values must not poison later score calculations. */
     public void testNonFiniteRatingRejected()
     {
-        double[] invalid = { Double.NaN, Double.POSITIVE_INFINITY,
-            Double.NEGATIVE_INFINITY };
+        double[] invalid =
+            { Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY };
         for (double value : invalid)
         {
             assertFalse(player.setRating(value));

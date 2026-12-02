@@ -1,6 +1,10 @@
 
 package ziplineGame;
 
+// -------------------------------------------------------------------------
+/**
+ * Separate queue for priority riders
+ */
 public class PriorityQueue
 {
     private Node front;
@@ -18,6 +22,13 @@ public class PriorityQueue
         }
     }
 
+    // ----------------------------------------------------------
+    /**
+     * Enqueue a rider
+     * 
+     * @param rider
+     * @return true if successful, false if not
+     */
     public boolean enqueue(Rider rider)
     {
         if (rider == null)
@@ -41,6 +52,13 @@ public class PriorityQueue
         return true;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * Dequeue front rider
+     * 
+     * @return true if successful, false if not
+     */
     public boolean dequeue()
     {
         if (front == null)
@@ -58,6 +76,13 @@ public class PriorityQueue
         return true;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * Check front of queue without removing
+     * 
+     * @return rider at front of queue. Null if queue is empty
+     */
     public Rider peek()
     {
         if (front == null)
@@ -68,11 +93,25 @@ public class PriorityQueue
         return front.rider;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * Check if queue is empty
+     * 
+     * @return true if queue is empty
+     */
     public boolean isEmpty()
     {
         return front == null;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * toString for if riders are in the priority queue
+     * 
+     * @return whether priority queue is empty or if riders are in queue
+     */
     public String toString()
     {
         if (front == null)

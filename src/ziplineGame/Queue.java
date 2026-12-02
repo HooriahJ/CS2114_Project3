@@ -1,18 +1,33 @@
 package ziplineGame;
+
+// -------------------------------------------------------------------------
+/**
+ * Queue for rider objects
+ */
 public class Queue
 {
     private Node front;
     private Node rear;
+
     private class Node
     {
         Rider rider;
         Node next;
+
         Node(Rider rider)
         {
             this.rider = rider;
             this.next = null;
         }
     }
+
+    // ----------------------------------------------------------
+    /**
+     * Enqueue a rider
+     * 
+     * @param rider
+     * @return true if successful, false if not
+     */
     public boolean enqueue(Rider rider)
     {
         if (rider == null)
@@ -33,6 +48,13 @@ public class Queue
         return true;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * Dequeue the rider at the front of the queue
+     * 
+     * @return true if successful, false if not
+     */
     public boolean dequeue()
     {
         if (front == null)
@@ -47,6 +69,13 @@ public class Queue
         return true;
     }
 
+
+    // ----------------------------------------------------------
+    /**
+     * Check top of queue without removing
+     * 
+     * @return null if queue is empty, front rider if not
+     */
     public Rider peek()
     {
         if (front == null)
@@ -57,6 +86,12 @@ public class Queue
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Check if queue is empty
+     * 
+     * @return true if queue is empty
+     */
     public boolean isEmpty()
     {
         return front == null;

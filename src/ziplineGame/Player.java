@@ -12,8 +12,10 @@ public class Player
     /**
      * Create a new Player object.
      * 
-     * @param rating finite initial rating; negative values are allowed
-     * @throws IllegalArgumentException if rating is NaN or infinite
+     * @param rating
+     *            finite initial rating; negative values are allowed
+     * @throws IllegalArgumentException
+     *             if rating is NaN or infinite
      */
     public Player(double rating)
     {
@@ -41,7 +43,8 @@ public class Player
     /**
      * Sets rating of player
      * 
-     * @param changeRating requested finite rating
+     * @param changeRating
+     *            requested finite rating
      * @return true if updated, false for NaN or infinity (no change)
      */
     public boolean setRating(double changeRating)

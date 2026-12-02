@@ -7,6 +7,10 @@ import ziplineGame.Queue;
 import ziplineGame.Player;
 import ziplineGame.Rider;
 
+// -------------------------------------------------------------------------
+/**
+ * Test GameController
+ */
 public class GameControllerTest
     extends student.TestCase
 {
@@ -23,6 +27,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test that helping the regular queue works
+     */
     public void testHelpRegularQueue()
     {
         assertFalse(game.helpRegularQueue());
@@ -34,6 +42,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test helping regular queue and then getting the front rider name
+     */
     public void testGetFrontRiderName()
     {
         queue.enqueue(new Rider("Alex", 60, "None"));
@@ -44,6 +56,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test helping regular queue then checking front rider height
+     */
     public void testGetFrontRiderHeight()
     {
         queue.enqueue(new Rider("Alex", 60, "None"));
@@ -54,6 +70,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test helping regular queue then checking front rider items
+     */
     public void testGetFrontRiderItems()
     {
         queue.enqueue(new Rider("Alex", 60, "Backpack"));
@@ -64,6 +84,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test checking if you are currently helping a rider
+     */
     public void testHasCurrentRider()
     {
         assertFalse(game.hasCurrentRider());
@@ -76,6 +100,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test if you made the correct choice.
+     */
     public void testCorrectChoice()
     {
         queue.enqueue(new Rider("Alex", 60, "None"));
@@ -86,6 +114,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test that making the incorrect choice correctly makes correctChoice false
+     */
     public void testIncorrectChoice()
     {
         queue.enqueue(new Rider("Alex", 40, "None"));
@@ -96,6 +128,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test removing items of the rider.
+     */
     public void testRemoveRiderItems()
     {
         queue.enqueue(new Rider("Alex", 60, "Backpack"));
@@ -107,6 +143,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test attempting to remove items when there are none
+     */
     public void testRemoveItemsWhenNone()
     {
         queue.enqueue(new Rider("Alex", 60, "None"));
@@ -117,6 +157,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Check that adding to ban list works
+     */
     public void testAddToBanList()
     {
         Rider rider = new Rider("Test Rider", 60, "None");
@@ -126,6 +170,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test increasing rating after making the correct choice
+     */
     public void testCalculateRatingChange()
     {
         queue.enqueue(new Rider("Test Rider", 60, "None"));
@@ -137,6 +185,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test decreasing rating after making the incorrect choice
+     */
     public void testCalculateRatingChangeIncorrect()
     {
         queue.enqueue(new Rider("Test Rider", 60, "None"));
@@ -148,6 +200,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test that rating does not change if there is no rider
+     */
     public void testCalculateRatingChangeNoRider()
     {
         assertFalse(game.calculateRatingChange(true));
@@ -156,6 +212,10 @@ public class GameControllerTest
     }
 
 
+    // ----------------------------------------------------------
+    /**
+     * Test getting a new rider with serveNextRider
+     */
     public void testServeNextRider()
     {
         queue.enqueue(new Rider("Alex", 60, "None"));
@@ -166,6 +226,7 @@ public class GameControllerTest
         assertFalse(game.hasCurrentRider());
         assertTrue(queue.isEmpty());
     }
+
 
     /** Repeated evaluation must not award points twice for one rider. */
     public void testDecisionScoresOnlyOnce()
@@ -184,11 +245,12 @@ public class GameControllerTest
         assertEquals(15.0, player.getRating(), 0.01);
     }
 
+
     /** Invalid menu text must not change the model. */
     public void testInvalidMenuInputs()
     {
-        String[] invalid = { null, "", "   ", "null", "0", "-1", "13",
-            "1.5", "999999999999999999999999", "1 2" };
+        String[] invalid = { null, "", "   ", "null", "0", "-1", "13", "1.5",
+            "999999999999999999999999", "1 2" };
         for (String input : invalid)
         {
             assertFalse(game.isValid(input));
@@ -198,6 +260,7 @@ public class GameControllerTest
         assertEquals(5.0, player.getRating(), 0.01);
         assertFalse(game.hasWaitingRider());
     }
+
 
     /** All actions on an empty model leave its rating and queues alone. */
     public void testEmptyActions()
@@ -220,6 +283,7 @@ public class GameControllerTest
         assertEquals(5.0, player.getRating(), 0.01);
     }
 
+
     /** Exactly 48 inches is allowed; 47 inches is not. */
     public void testHeightBoundaryAndOncePerDecision()
     {
@@ -235,6 +299,7 @@ public class GameControllerTest
         assertTrue(game.getBanList().contains("Below boundary"));
         assertEquals(15.0, player.getRating(), 0.01);
     }
+
 
     /** Inspections and removing items must preserve FIFO order. */
     public void testInspectAndRemoveItemsKeepFront()
@@ -257,7 +322,10 @@ public class GameControllerTest
         assertSame(second, queue.peek());
     }
 
-    /** A matching person remains banned even when represented by a new object. */
+
+    /**
+     * A matching person remains banned even when represented by a new object.
+     */
     public void testBanIdentityAndNull()
     {
         Rider rider = new Rider("Banned", 60, "None");
@@ -271,7 +339,10 @@ public class GameControllerTest
         assertEquals(10.0, player.getRating(), 0.01);
     }
 
-    /** Starting twice must not add another rider to an occupied regular line. */
+
+    /**
+     * Starting twice must not add another rider to an occupied regular line.
+     */
     public void testStartPreservesExistingRider()
     {
         Rider rider = new Rider("Existing", 60, "None");
@@ -283,6 +354,7 @@ public class GameControllerTest
         assertFalse(game.hasWaitingRider());
     }
 
+
     /** New arrivals are reachable through one of the two lines. */
     public void testStartAndGenerateRider()
     {
@@ -292,6 +364,7 @@ public class GameControllerTest
         assertTrue(game.hasRegularQueueRider() || game.hasPriorityQueueRider());
     }
 
+
     /** Null collaborators are rejected at construction. */
     public void testNullDependencies()
     {
@@ -299,6 +372,7 @@ public class GameControllerTest
         assertBadController(queue, null, new Random(1));
         assertBadController(queue, player, null);
     }
+
 
     private void assertBadController(Queue line, Player person, Random source)
     {

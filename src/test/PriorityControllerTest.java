@@ -8,7 +8,8 @@ import ziplineGame.Queue;
 import ziplineGame.Rider;
 
 /** Tests priority decisions against fixed riders without running the view. */
-public class PriorityControllerTest extends student.TestCase
+public class PriorityControllerTest
+    extends student.TestCase
 {
     private Queue regular;
     private PriorityQueue priority;
@@ -24,6 +25,7 @@ public class PriorityControllerTest extends student.TestCase
         game = new GameController(regular, priority, player, new Random(1));
     }
 
+
     /** A real pass must be checked before accepting its owner. */
     public void testRealPassNeedsVerification()
     {
@@ -34,18 +36,22 @@ public class PriorityControllerTest extends student.TestCase
         assertTrue(game.frontRiderHasPriority());
         assertFalse(game.isFrontPriorityVerified());
         assertFalse(game.correctChoice());
-        assertEquals("Real priority pass verified.", game.verifyFrontPriority());
+        assertEquals(
+            "Real priority pass verified.",
+            game.verifyFrontPriority());
         assertTrue(game.isFrontPriorityVerified());
         assertTrue(game.correctChoice());
         assertSame(rider, priority.peek());
         assertEquals(5.0, player.getRating(), 0.01);
-        assertEquals("Priority pass was already verified.",
+        assertEquals(
+            "Priority pass was already verified.",
             game.verifyFrontPriority());
         assertTrue(game.processDecision(true));
         assertEquals(10.0, player.getRating(), 0.01);
         assertTrue(priority.isEmpty());
         assertFalse(game.hasCurrentRider());
     }
+
 
     /** A forged pass is rejected and its owner is banned. */
     public void testFakePassRejectedAndBanned()
@@ -60,6 +66,7 @@ public class PriorityControllerTest extends student.TestCase
         assertEquals(10.0, player.getRating(), 0.01);
     }
 
+
     /** A rider without a pass cannot use the priority line. */
     public void testMissingPassRejectedAndBanned()
     {
@@ -72,7 +79,10 @@ public class PriorityControllerTest extends student.TestCase
         assertTrue(game.getBanList().contains("No pass"));
     }
 
-    /** Either decision loses points when a waiting priority rider is skipped. */
+
+    /**
+     * Either decision loses points when a waiting priority rider is skipped.
+     */
     public void testIgnoringPriorityPenalizesAcceptAndReject()
     {
         Rider waiting = new Rider("Priority", 60, "None", true);
@@ -90,6 +100,7 @@ public class PriorityControllerTest extends student.TestCase
         assertTrue(regular.isEmpty());
         assertSame(waiting, priority.peek());
     }
+
 
     /** Verification does not override safety or ban-list rules. */
     public void testVerifiedRiderStillMustMeetRules()
@@ -118,18 +129,24 @@ public class PriorityControllerTest extends student.TestCase
         assertEquals(20.0, player.getRating(), 0.01);
     }
 
-    /** Checking a pass in the regular line cannot verify a waiting priority rider. */
+
+    /**
+     * Checking a pass in the regular line cannot verify a waiting priority
+     * rider.
+     */
     public void testRegularVerificationDoesNotChangePriorityRider()
     {
         Rider waiting = new Rider("Priority", 60, "None", true);
         priority.enqueue(waiting);
         regular.enqueue(new Rider("Regular", 60, "None"));
         game.helpRegularQueue();
-        assertEquals("This person is not from the priority queue.",
+        assertEquals(
+            "This person is not from the priority queue.",
             game.verifyFrontPriority());
         assertFalse(waiting.isPriorityVerified());
         assertEquals(5.0, player.getRating(), 0.01);
     }
+
 
     /** Startup preserves a supplied priority-only line. */
     public void testStartDoesNotAddToOccupiedPriorityLine()
@@ -143,6 +160,7 @@ public class PriorityControllerTest extends student.TestCase
         assertFalse(game.hasWaitingRider());
     }
 
+
     /** Failed selection of an empty line preserves the current rider. */
     public void testEmptySelectionPreservesCurrentRider()
     {
@@ -155,6 +173,7 @@ public class PriorityControllerTest extends student.TestCase
         assertEquals("Regular", game.getFrontRiderName());
         assertTrue(game.isHelpingCorrectQueue());
     }
+
 
     /** Constructor validation includes the newly supplied priority line. */
     public void testNullPriorityQueueRejected()
@@ -170,22 +189,26 @@ public class PriorityControllerTest extends student.TestCase
         }
     }
 
-    /** A returning visit must not reuse a previous visit's pass verification. */
+
+    /**
+     * A returning visit must not reuse a previous visit's pass verification.
+     */
     public void testReturningRiderIsANewVisit()
     {
-        Random returning = new Random(1)
-        {
+        Random returning = new Random(1) {
             @Override
             public double nextDouble()
             {
                 return 0.0;
             }
 
+
             @Override
             public int nextInt(int bound)
             {
                 return bound - 1;
             }
+
 
             @Override
             public boolean nextBoolean()
