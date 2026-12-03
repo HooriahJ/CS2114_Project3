@@ -51,6 +51,38 @@ public class MainTest
     }
 
 
+    /** launch difficulty reaches controller scoring in either option order. */
+    public void testDifficultyLaunch()
+    {
+        String easy = runMain(new String[] { "--difficulty", "easy", "--demo" },
+            "8\n9\n12\n");
+        assertTrue(easy.contains("Player Rating: 0.0"));
+        assertTrue(easy.contains("Difficulty: easy"));
+        String hard = runMain(new String[] { "--demo", "--difficulty", "hard" },
+            "8\n9\n12\n");
+        assertTrue(hard.contains("Player Rating: -10.0"));
+        assertTrue(hard.contains("Difficulty: hard"));
+        String normal = runMain(new String[] { "--difficulty", "normal" }, "12\n");
+        assertTrue(normal.contains("Difficulty: normal"));
+        assertTrue(normal.contains("Day limit: 10 riders"));
+    }
+
+    /** malformed options do not enter the menu or silently select a mode. */
+    public void testMalformedLaunchOptions()
+    {
+        String[][] cases = {
+            { "--difficulty" }, { "--difficulty", "expert" },
+            { "--demo", "--demo" },
+            { "--difficulty", "easy", "--difficulty", "hard" },
+            { "--demo", "--unknown" }
+        };
+        for (String[] args : cases)
+        {
+            String output = runMain(args, "12\n");
+            assertTrue(output.contains("Usage:"));
+            assertFalse(output.contains("Enter your choice:"));
+        }
+    }
     private String runMain(String[] args, String input)
     {
         InputStream originalInput = System.in;

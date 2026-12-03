@@ -2,29 +2,53 @@ package ziplineGame;
 
 import java.util.Random;
 
-/** Launches the console game or a fixed scenario for the three-minute demo. */
+/** launches a random day or a fixed demo with optional difficulty settings. */
 public class Main
 {
     /**
-     * Starts a normal game, or a repeatable game when --demo is supplied.
+     * starts a normal game, or a repeatable game when --demo is supplied.
      *
      * @param args
-     *            empty for random arrivals, or a single --demo option
+     *            optional --demo and --difficulty easy|normal|hard
      */
     public static void main(String[] args)
     {
-        if (args.length > 1 || (args.length == 1 && !"--demo".equals(args[0])))
+        boolean demo = false;
+        boolean difficultySet = false;
+        GameSettings settings = GameSettings.NORMAL;
+        try
         {
-            System.out.println("Usage: java ziplineGame.Main [--demo]");
+            for (int i = 0; i < args.length; i++)
+            {
+                if ("--demo".equals(args[i]) && !demo)
+                {
+                    demo = true;
+                }
+                else if ("--difficulty".equals(args[i]) && !difficultySet
+                    && i + 1 < args.length)
+                {
+                    settings = GameSettings.forDifficulty(args[++i]);
+                    difficultySet = true;
+                }
+                else
+                {
+                    throw new IllegalArgumentException("invalid launch option");
+                }
+            }
+        }
+        catch (IllegalArgumentException exception)
+        {
+            System.out.println("Usage: java ziplineGame.Main [--demo]"
+                + " [--difficulty easy|normal|hard]");
             return;
         }
 
         Queue queue = new Queue();
         PriorityQueue priority = new PriorityQueue();
         Player player = new Player(5.0);
-        boolean demo = args.length == 1;
         if (demo)
         {
+            settings = settings.withRiderLimit(6);
             priority.enqueue(new Rider("Avery Pass", 48, "None", true));
             priority.enqueue(new Rider("Blake Fake", 60, "None", true, true));
             priority.enqueue(new Rider("Casey NoPass", 60, "None"));
@@ -36,10 +60,15 @@ public class Main
             queue,
             priority,
             player,
-            demo ? new Random(2114) : new Random());
+            demo ? new Random(2114) : new Random(),
+            settings);
         controller.startGame();
         MainGame game = new MainGame();
         System.out.println("PAPA'S ZIPLINERIA");
+        System.out.println("Difficulty: " + settings.getName());
+        System.out.println("Day limit: " + settings.getRiderLimit() + " riders");
+        System.out.println("Correct decision: +" + GameController.RATING_GAIN
+            + "; mistake: -" + settings.getRatingLoss());
         if (demo)
         {
             System.out.println(
