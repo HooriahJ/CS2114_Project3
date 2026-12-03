@@ -20,3 +20,13 @@
 started over?
 
 
+5) Where did MVC feel like overhead, and how did you handle it?
+
+
+6) How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each
+deliverable.)
+  Between all 3 projects, I used GenAI the most in project 2. My approach to projects 1 and 3 were focused on
+  making sure I can understand the code and trace the flow of data on my own, eliminating any confusion I may
+  have had. I tried to do this with project 2, but the code was far too complex for me to trace on my own, so I
+  used GenAI to ask questions about the flow of data in the program. I even used this as an opportunity to catch
+  bugs and improve the code.
