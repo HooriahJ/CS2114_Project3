@@ -86,6 +86,58 @@ public class GameController
     private Random random;
     private final GameSettings settings;
     private int arrivals;
+    private int ridersServed;
+    private int correctDecisions;
+    private int incorrectDecisions;
+
+    /** @return the immutable day settings */
+    public GameSettings getSettings()
+    {
+        return settings;
+    }
+
+    /** @return arrivals still allowed today */
+    public int getArrivalsRemaining()
+    {
+        return settings.getRiderLimit() - arrivals;
+    }
+
+    /** @return riders waiting across both lines */
+    public int getWaitingRiderCount()
+    {
+        return queue.size() + priorityQueue.size();
+    }
+
+    /** @return whether all arrivals are exhausted and both lines are empty */
+    public boolean isDayComplete()
+    {
+        return getArrivalsRemaining() == 0 && !hasWaitingRider();
+    }
+
+    /** @return riders removed from the lines */
+    public int getRidersServed()
+    {
+        return ridersServed;
+    }
+
+    /** @return correct scored decisions */
+    public int getCorrectDecisions()
+    {
+        return correctDecisions;
+    }
+
+    /** @return incorrect scored decisions */
+    public int getIncorrectDecisions()
+    {
+        return incorrectDecisions;
+    }
+
+    /** @return percent correct, or zero before the first decision */
+    public double getAccuracy()
+    {
+        int decisions = correctDecisions + incorrectDecisions;
+        return decisions == 0 ? 0.0 : 100.0 * correctDecisions / decisions;
+    }
 
     // ----------------------------------------------------------
     /**
@@ -277,6 +329,7 @@ public class GameController
         currentRider = null;
         currentRiderIsPriority = false;
         decisionScored = false;
+        ridersServed++;
 
         return true;
     }
@@ -492,10 +545,12 @@ public class GameController
         if (correctDecision)
         {
             player.setRating(player.getRating() + RATING_GAIN);
+            correctDecisions++;
         }
         else
         {
             player.setRating(player.getRating() - settings.getRatingLoss());
+            incorrectDecisions++;
         }
 
         return correctDecision;
