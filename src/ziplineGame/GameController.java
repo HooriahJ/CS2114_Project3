@@ -84,25 +84,8 @@ public class GameController
     private ArrayList<Rider> banList;
     private ArrayList<Rider> previousRiders;
     private Random random;
-    private GameSettings settings = GameSettings.NORMAL;
-
-    /**
-     * @param queue regular line
-     * @param priorityQueue priority line
-     * @param player rating model
-     * @param random arrival source
-     * @param settings day length and scoring rules
-     */
-    public GameController(Queue queue, PriorityQueue priorityQueue,
-        Player player, Random random, GameSettings settings)
-    {
-        this(queue, priorityQueue, player, random);
-        if (settings == null)
-        {
-            throw new IllegalArgumentException("settings must not be null");
-        }
-        this.settings = settings;
-    }
+    private final GameSettings settings;
+    private int arrivals;
 
     // ----------------------------------------------------------
     /**
@@ -158,12 +141,33 @@ public class GameController
         Player player,
         Random random)
     {
+        this(queue, priorityQueue, player, random, GameSettings.NORMAL);
+    }
+
+
+    /**
+     * @param queue regular line
+     * @param priorityQueue priority line
+     * @param player rating model
+     * @param random arrival source
+     * @param settings day length and scoring rules
+     * @throws IllegalArgumentException for null inputs or an overfilled day
+     */
+    public GameController(Queue queue, PriorityQueue priorityQueue,
+        Player player, Random random, GameSettings settings)
+    {
         if (queue == null || priorityQueue == null || player == null
-            || random == null)
+            || random == null || settings == null)
         {
             throw new IllegalArgumentException(
-                "queues, player and random must not be null");
+                "queues, player, random and settings must not be null");
         }
+        arrivals = queue.size() + priorityQueue.size();
+        if (arrivals > settings.getRiderLimit())
+        {
+            throw new IllegalArgumentException("preloaded riders exceed day limit");
+        }
+        this.settings = settings;
         this.queue = queue;
         this.priorityQueue = priorityQueue;
         this.currentRider = null;
@@ -406,6 +410,10 @@ public class GameController
      */
     public boolean getNewRider()
     {
+        if (arrivals >= settings.getRiderLimit())
+        {
+            return false;
+        }
         Rider rider;
 
         if (!previousRiders.isEmpty() && random.nextDouble() < RETURN_CHANCE)
@@ -434,6 +442,7 @@ public class GameController
             queue.enqueue(rider);
         }
 
+        arrivals++;
         return true;
     }
 
