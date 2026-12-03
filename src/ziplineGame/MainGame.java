@@ -25,6 +25,7 @@ public class MainGame
     public void run(GameController controller)
     {
         Scanner scanner = new Scanner(System.in);
+        // the caller owns System.in; keep it open when this view exits.
 
         isRunning = true;
 
@@ -210,7 +211,6 @@ public class MainGame
                 {
                     System.out.println("Thank you for playing!");
                     isRunning = false;
-                    scanner.close();
                 }
             }
         }

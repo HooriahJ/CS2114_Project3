@@ -129,6 +129,35 @@ public class MainGameTest
             assertEquals(1, queue.size());
         }
     }
+    /** leaving the view must not close input owned by its caller. */
+    public void testExitLeavesSharedInputOpen()
+    {
+        final boolean[] closed = { false };
+        InputStream input = new ByteArrayInputStream("12\n".getBytes())
+        {
+            @Override
+            public void close()
+            {
+                closed[0] = true;
+            }
+        };
+        InputStream originalInput = System.in;
+        PrintStream originalOutput = System.out;
+        PrintStream captured = new PrintStream(new ByteArrayOutputStream());
+        try
+        {
+            System.setIn(input);
+            System.setOut(captured);
+            new MainGame().run(controller);
+            assertFalse(closed[0]);
+        }
+        finally
+        {
+            System.setIn(originalInput);
+            System.setOut(originalOutput);
+            captured.close();
+        }
+    }
     private String runGame(String input)
     {
         InputStream oldInput = System.in;
