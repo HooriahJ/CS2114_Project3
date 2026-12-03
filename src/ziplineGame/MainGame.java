@@ -2,6 +2,7 @@
 package ziplineGame;
 
 import java.util.Scanner;
+import java.util.Locale;
 
 // -------------------------------------------------------------------------
 /**
@@ -27,12 +28,13 @@ public class MainGame
 
         isRunning = true;
 
-        while (isRunning)
+        while (isRunning && !controller.isDayComplete())
         {
             System.out
                 .println("------------------------------------------------");
             System.out.println("ZIPLINE RIDER RULES");
-            System.out.println("Minimum height: 48 inches");
+            System.out.println("Minimum height: "
+                + GameController.MIN_HEIGHT + " inches");
             System.out.println("Riders cannot bring items onto the ride.");
             System.out.println("Priority riders need a valid priority pass.");
             System.out.println("Priority passes must be verified.");
@@ -195,8 +197,14 @@ public class MainGame
                 }
                 else if (choice == 11)
                 {
-                    controller.getNewRider();
-                    System.out.println("A new person has entered a queue!");
+                    if (controller.getNewRider())
+                    {
+                        System.out.println("A new person has entered a queue!");
+                    }
+                    else
+                    {
+                        System.out.println("No more arrivals today.");
+                    }
                 }
                 else if (choice == 12)
                 {
@@ -206,12 +214,29 @@ public class MainGame
                 }
             }
         }
+        displaySummary(controller);
+    }
+
+
+    private static void displaySummary(GameController controller)
+    {
+        System.out.println(controller.isDayComplete() ? "Day complete."
+            : "Session ended before day completion.");
+        System.out.println("Riders served: " + controller.getRidersServed()
+            + " / " + controller.getSettings().getRiderLimit());
+        System.out.println("Correct decisions: " + controller.getCorrectDecisions());
+        System.out.println("Incorrect decisions: " + controller.getIncorrectDecisions());
+        System.out.printf(Locale.ROOT, "Accuracy: %.1f%%%n", controller.getAccuracy());
+        System.out.println("Final rating: " + controller.getCurrentRating());
     }
 
 
     private static void displayStatus(GameController controller)
     {
         System.out.println();
+        System.out.println("Difficulty: " + controller.getSettings().getName());
+        System.out.println("Riders waiting: " + controller.getWaitingRiderCount());
+        System.out.println("Arrivals remaining: " + controller.getArrivalsRemaining());
 
         if (controller.hasPriorityQueueRider())
         {

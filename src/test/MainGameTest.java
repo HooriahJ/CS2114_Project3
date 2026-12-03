@@ -103,6 +103,32 @@ public class MainGameTest
     }
 
 
+    /** a full day rejects arrivals without displaying a false success. */
+    public void testArrivalLimitFeedback()
+    {
+        controller = new GameController(queue, new ziplineGame.PriorityQueue(),
+            player, new Random(1), ziplineGame.GameSettings.NORMAL.withRiderLimit(1));
+        String output = runGame("11\n8\n9\n");
+        assertTrue(output.contains("No more arrivals today."));
+        assertFalse(output.contains("A new person has entered a queue!"));
+        assertTrue(output.contains("Day complete."));
+        assertTrue(output.contains("Riders served: 1 / 1"));
+        assertEquals(1, controller.getRidersServed());
+    }
+
+    /** quitting early and end-of-input report partial progress, not completion. */
+    public void testPartialDaySummary()
+    {
+        for (String input : new String[] { "12\n", "" })
+        {
+            String output = runGame(input);
+            assertTrue(output.contains("Session ended before day completion."));
+            assertTrue(output.contains("Riders served: 0 / 10"));
+            assertTrue(output.contains("Accuracy: 0.0%"));
+            assertFalse(output.contains("Day complete."));
+            assertEquals(1, queue.size());
+        }
+    }
     private String runGame(String input)
     {
         InputStream oldInput = System.in;

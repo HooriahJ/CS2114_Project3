@@ -83,6 +83,21 @@ public class MainTest
             assertFalse(output.contains("Enter your choice:"));
         }
     }
+    /** the full demo stops after six riders and reports the actual decisions. */
+    public void testCompleteDemoSummary()
+    {
+        String output = runMain(new String[] { "--demo" },
+            "hello\n-1\n999999999999999\n8\n9\n7\n6\n9\n"
+            + "7\n6\n10\n7\n6\n10\n8\n4\n9\n8\n10\n");
+        assertTrue(output.contains("Day complete."));
+        assertFalse(output.contains("Game exited."));
+        assertTrue(output.contains("Riders served: 6 / 6"));
+        assertTrue(output.contains("Correct decisions: 5"));
+        assertTrue(output.contains("Incorrect decisions: 1"));
+        assertTrue(output.contains("Accuracy: 83.3%"));
+        assertTrue(output.contains("Final rating: 20.0"));
+        assertEquals(1, output.split("Day complete\\.", -1).length - 1);
+    }
     private String runMain(String[] args, String input)
     {
         InputStream originalInput = System.in;
