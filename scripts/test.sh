@@ -21,4 +21,4 @@ trap 'rm -rf "$build_dir"' EXIT HUP INT TERM
 "$runtime" -cp "$build_dir:$CS2_SUPPORT/*" org.junit.runner.JUnitCore \
     test.GameControllerTest test.PriorityControllerTest test.MainGameTest \
     test.MainTest test.PlayerTest test.PriorityQueueTest test.QueueTest \
-    test.RiderTest
+    test.RiderTest test.DifficultyControllerTest

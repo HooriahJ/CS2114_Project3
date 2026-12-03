@@ -84,6 +84,25 @@ public class GameController
     private ArrayList<Rider> banList;
     private ArrayList<Rider> previousRiders;
     private Random random;
+    private GameSettings settings = GameSettings.NORMAL;
+
+    /**
+     * @param queue regular line
+     * @param priorityQueue priority line
+     * @param player rating model
+     * @param random arrival source
+     * @param settings day length and scoring rules
+     */
+    public GameController(Queue queue, PriorityQueue priorityQueue,
+        Player player, Random random, GameSettings settings)
+    {
+        this(queue, priorityQueue, player, random);
+        if (settings == null)
+        {
+            throw new IllegalArgumentException("settings must not be null");
+        }
+        this.settings = settings;
+    }
 
     // ----------------------------------------------------------
     /**
@@ -467,7 +486,7 @@ public class GameController
         }
         else
         {
-            player.setRating(player.getRating() - RATING_LOSS);
+            player.setRating(player.getRating() - settings.getRatingLoss());
         }
 
         return correctDecision;
