@@ -11,6 +11,48 @@ import ziplineGame.Rider;
 /** finite arrivals include both preloaded lines and cannot restart a day. */
 public class DayControllerTest extends student.TestCase
 {
+    /** every difficulty admits its full quota and finishes after the last rider. */
+    public void testAllDifficultyDayBoundaries()
+    {
+        checkDay(GameSettings.EASY, 6);
+        checkDay(GameSettings.NORMAL, 10);
+        checkDay(GameSettings.HARD, 15);
+    }
+
+    private void checkDay(GameSettings settings, int limit)
+    {
+        GameController game = new GameController(new Queue(),
+            new PriorityQueue(), new Player(5), new Random(3), settings);
+        assertTrue(game.startGame());
+        assertTrue(game.startGame());
+        assertEquals(limit - 1, game.getArrivalsRemaining());
+        for (int i = 1; i < limit; i++)
+        {
+            assertTrue(game.getNewRider());
+        }
+        assertFalse(game.getNewRider());
+        assertFalse(game.isDayComplete());
+        assertEquals(limit, game.getWaitingRiderCount());
+        for (int i = 0; i < limit; i++)
+        {
+            if (game.hasPriorityQueueRider())
+            {
+                assertTrue(game.helpPriorityQueue());
+                game.verifyFrontPriority();
+            }
+            else
+            {
+                assertTrue(game.helpRegularQueue());
+            }
+            game.processDecision(game.correctChoice());
+            assertEquals(limit - i - 1, game.getWaitingRiderCount());
+            assertEquals(i == limit - 1, game.isDayComplete());
+        }
+        assertEquals(limit, game.getRidersServed());
+        assertFalse(game.getNewRider());
+        assertEquals(0, game.getArrivalsRemaining());
+    }
+
     /** completion waits for both lines; scoring and serving count once. */
     public void testDaySummaryAndFinalRider()
     {

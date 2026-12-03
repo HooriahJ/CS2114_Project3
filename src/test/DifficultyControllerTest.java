@@ -36,6 +36,30 @@ public class DifficultyControllerTest extends student.TestCase
         assertEquals(expected + 5, player.getRating(), 0.01);
     }
 
+    /** hard mode penalizes skipping priority for either accept or reject. */
+    public void testHardPriorityOrderPenalty()
+    {
+        for (boolean accept : new boolean[] { true, false })
+        {
+            Queue regular = new Queue();
+            PriorityQueue priority = new PriorityQueue();
+            regular.enqueue(new Rider("Regular", 60, "None"));
+            priority.enqueue(new Rider("Priority", 60, "None", true));
+            GameController game = new GameController(regular, priority,
+                new Player(5), new Random(1), GameSettings.HARD.withRiderLimit(2));
+            game.helpRegularQueue();
+            assertFalse(game.processDecision(accept));
+            assertEquals(-10.0, game.getCurrentRating(), 0.01);
+            assertEquals(1, game.getIncorrectDecisions());
+            assertFalse(game.isDayComplete());
+            game.helpPriorityQueue();
+            game.verifyFrontPriority();
+            assertTrue(game.processDecision(true));
+            assertEquals(-5.0, game.getCurrentRating(), 0.01);
+            assertTrue(game.isDayComplete());
+        }
+    }
+
     /** unsupported settings fail before a game starts. */
     public void testInvalidSettings()
     {
