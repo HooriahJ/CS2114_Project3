@@ -9,6 +9,7 @@ public class PriorityQueue
 {
     private Node front;
     private Node rear;
+    private int size;
 
     private class Node
     {
@@ -37,6 +38,7 @@ public class PriorityQueue
         }
 
         Node newNode = new Node(rider);
+        size++;
 
         if (front == null)
         {
@@ -67,6 +69,7 @@ public class PriorityQueue
         }
 
         front = front.next;
+        size--;
 
         if (front == null)
         {
@@ -120,5 +123,10 @@ public class PriorityQueue
         }
 
         return "There are riders waiting in the priority queue.";
+    }
+    /** @return the number of waiting riders */
+    public int size()
+    {
+        return size;
     }
 }

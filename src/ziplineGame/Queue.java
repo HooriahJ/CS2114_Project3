@@ -8,6 +8,7 @@ public class Queue
 {
     private Node front;
     private Node rear;
+    private int size;
 
     private class Node
     {
@@ -35,6 +36,7 @@ public class Queue
             return false;
         }
         Node newNode = new Node(rider);
+        size++;
         if (front == null)
         {
             front = newNode;
@@ -62,6 +64,7 @@ public class Queue
             return false;
         }
         front = front.next;
+        size--;
         if (front == null)
         {
             rear = null;
@@ -97,4 +100,9 @@ public class Queue
         return front == null;
     }
 
+    /** @return the number of waiting riders */
+    public int size()
+    {
+        return size;
+    }
 }

@@ -101,4 +101,23 @@ public class QueueTest
         assertTrue(queue.isEmpty());
     }
 
+    /** counts only successful changes, including reuse after draining. */
+    public void testSizeTracksQueueChanges()
+    {
+        assertEquals(0, queue.size());
+        queue.dequeue();
+        queue.enqueue(null);
+        assertEquals(0, queue.size());
+        queue.enqueue(rider);
+        queue.enqueue(new Rider("Second", 60, "None"));
+        assertEquals(2, queue.size());
+        queue.peek();
+        assertEquals(2, queue.size());
+        queue.dequeue();
+        assertEquals(1, queue.size());
+        queue.dequeue();
+        assertEquals(0, queue.size());
+        queue.enqueue(rider);
+        assertEquals(1, queue.size());
+    }
 }
