@@ -1,156 +1,124 @@
-# Papa's Ziplineria
+# papa's ziplineria
 
-Project 3 — Deliverable 4: Second Prototype + Tests
+project 3, deliverable 5: final build and presentation
 
-A Java console game about managing two zipline queues. Inspect each rider's height, items, name, and priority pass, then accept or reject them. Correct decisions earn 5 rating points; incorrect decisions lose 10. Priority riders must be served before regular riders. Both lines use linked FIFO queues with constant-time enqueue, dequeue, and peek operations.
+manage two zipline lines. inspect riders, remove items, check passes, and accept or reject each rider. the priority line goes first. both lines use linked fifo queues with constant-time enqueue, dequeue, peek, and size.
 
-## Compile and run
+## compile and run
 
-Use a JDK (Java 8–17). The game itself has no external dependencies.
+use a jdk from java 8 through 17. the game has no external dependencies.
 
 ```sh
 javac -d bin src/ziplineGame/*.java
 java -cp bin ziplineGame.Main
-```
-
-In Eclipse, import this repository as an existing project and run `ziplineGame.Main` as a Java Application. Import the course `CS2-Support` project into the same workspace for the tests; the existing `.classpath` references it.
-
-Menu choices 1–6 inspect or prepare the selected rider; 7 selects the priority line, 8 selects the regular line, 9 accepts, 10 rejects, 11 adds an arrival, and 12 exits. Selecting or inspecting a rider does not dequeue them or change the rating. A decision removes only that line's front rider. Empty lines and actions without a selected rider are handled safely.
-
-For a repeatable demonstration:
-
-```sh
+java -cp bin ziplineGame.Main --difficulty easy
+java -cp bin ziplineGame.Main --difficulty hard
 java -cp bin ziplineGame.Main --demo
 ```
 
-In Eclipse, put `--demo` in Run Configurations → Arguments → Program arguments. This starts with these fixed riders:
+in eclipse, import the repo as an existing project and run `ziplineGame.Main` as a java application. put optional launch flags in the program arguments field. `--demo` and `--difficulty` can appear in either order. unknown, incomplete, or repeated options print usage and exit.
 
-| Line | FIFO order | Scenario |
-| --- | --- | --- |
-| Priority | Avery Pass | 48 inches, no items, real pass; verification required |
-| Priority | Blake Fake | Fake pass; reject |
-| Priority | Casey NoPass | Missing pass; reject |
-| Regular | Drew Regular | Eligible; accepting before priority riders are served loses points |
-| Regular | Ellis Items | Remove the phone before accepting |
-| Regular | Frankie Short | 47 inches; reject |
+| difficulty | riders per day | correct decision | incorrect decision |
+| --- | --- | --- | --- |
+| easy | 6 | +5 | -5 |
+| normal, default | 10 | +5 | -10 |
+| hard | 15 | +5 | -15 |
 
-Normal startup still uses random arrivals. `--demo` changes the initial scenario, not the rules or controller logic. Unrecognized launch arguments print usage and exit.
+all modes keep the same height, item, ban, pass, and priority-order rules. the demo always has six preloaded riders; difficulty still controls its mistake penalty.
 
-## Tests
+## play a day
 
-**74 JUnit tests pass**, using the course `student.TestCase` library and JDK 17. Run the entire `test` package as JUnit tests in Eclipse. `MainTest` is now implemented, and all eight test classes execute.
+| choices | action |
+| --- | --- |
+| 1, 2, 3 | inspect the selected rider's name, height, or items |
+| 4 | remove carried items |
+| 5 | read the ban list |
+| 6 | verify the selected priority pass |
+| 7, 8 | select the front priority or regular rider |
+| 9, 10 | accept or reject the selected rider |
+| 11 | add an arrival while the day has room |
+| 12 | exit early |
 
-On macOS/Linux, run from the repository root:
+select a rider before inspecting or deciding. priority riders need a real, verified pass. all riders must be at least 48 inches tall, carry no items, and stay off the ban list. serving a regular rider while priority riders wait loses points for either acceptance or rejection.
 
-```sh
-CS2_SUPPORT="/path/to/eclipse-workspace/CS2-Support" ./scripts/test.sh
+the normal game starts with one arrival. use choice 11 for the remaining arrivals. preloaded demo riders already count toward the limit. an empty line before the limit does not end the day. after the limit is reached, finish both lines to see the day summary: riders served, correct and incorrect decisions, accuracy, and final rating. exiting early or reaching the end of input reports partial progress instead of claiming completion.
+
+## tests
+
+**91 tests pass on jdk 17 with the course `student.TestCase` library and junit 4.10.** all ten test classes run. use the compatible course jars together; a newer junit jar can reject the course library's static timeout rule before tests start.
+
+in eclipse, import the course `CS2-Support` project into the same workspace, then run the entire `test` package as junit tests. `.classpath` already references that support project.
+
+windows powershell, from the repo root:
+
+```powershell
+./scripts/test.ps1 -Support 'C:/path/to/CS2-Support' -Jdk 'C:/path/to/jdk-17'
 ```
 
-Set `JAVA_HOME` to your JDK directory if Java is not on your PATH. The script compiles into a temporary directory, runs all test classes, returns a failing exit code if any test fails, and cleans up its compiled output. The course library prints SecurityManager deprecation warnings on JDK 17; those are separate from test failures.
+macos/linux:
 
-| Test file | Behavior covered |
+```sh
+CS2_SUPPORT="/path/to/CS2-Support" ./scripts/test.sh
+```
+
+both scripts need `student.jar` and compatible junit dependencies in the support folder. `JAVA_HOME` can supply the jdk path. they compile into a temporary folder, run the full suite, return failure for a compile/test error, and clean up the output. dependencies and compiled classes stay out of git.
+
+| test file | coverage |
 | --- | --- |
-| `QueueTest` | Null enqueue, empty peek/dequeue, FIFO order after interleaved operations, draining and reusing a line |
-| `PriorityQueueTest` | The same FIFO and empty/null contracts for the priority line |
-| `RiderTest` | Rider data, invalid identity, missing/blank item descriptions, real/fake/missing passes, verification state |
-| `PlayerTest` | Positive, zero, negative, and fractional ratings; rejection of NaN and infinity without changing the score |
-| `GameControllerTest` | Height boundary, item removal, bans, empty actions, menu validation, null dependencies, startup, scoring once, accept/reject, and FIFO preservation |
-| `PriorityControllerTest` | Real/fake/missing passes, priority-first penalties for either decision, safety checks after verification, priority-only startup, empty selection, and fresh verification for returning visits |
-| `MainGameTest` | Console whitespace, malformed input and overflow, EOF, unselected actions, item removal, acceptance, and rejection |
-| `MainTest` | Actual application startup, EOF, launch validation, and the demo's priority decision path |
+| `QueueTest.java`, `PriorityQueueTest.java` | fifo order, null inputs, draining/reuse, and size after successful or rejected operations |
+| `RiderTest.java`, `PlayerTest.java` | rider validation, pass state, carried items, and finite ratings |
+| `GameControllerTest.java` | height boundary, bans, selection, scoring once, startup, invalid input, and dependency checks |
+| `PriorityControllerTest.java` | real/fake/missing passes, priority-first penalties, returning visits, and verification |
+| `DifficultyControllerTest.java` | penalties in every mode, invalid settings, and hard-mode queue-order penalties |
+| `DayControllerTest.java` | all three day limits, preloaded riders, final arrival, final rider, partial days, stats, and duplicate actions |
+| `MainGameTest.java` | input recovery, inspection, decisions, arrival feedback, partial summaries, and shared input ownership |
+| `MainTest.java` | startup, launch flags, difficulty integration, and the full six-rider demo with a checked final score |
 
-The first six classes exercise the controller/model directly without console input. The final two add integration checks for the console and entry point. Fixtures supply known riders and seeded randomness so important priority outcomes do not depend on luck.
+## design and final changes
 
-## One non-trivial feature added
+`Main` assembles the models, settings, controller, and console view. `MainGame` reads commands and displays results. `GameController` owns selection, eligibility, scoring, arrivals, and day completion. `Queue` and `PriorityQueue` store riders; `Rider` holds visit data; `Player` holds the rating. immutable `GameSettings` holds day length and mistake penalties.
 
-The D4 change feature is the priority queue planned in D3. It has its own FIFO line and requires checking a real priority pass before acceptance. A fake or missing pass makes a priority rider ineligible, and serving a regular rider while priority riders wait loses rating regardless of whether the regular rider is accepted or rejected. Pass verification never bypasses height, items, or the ban list.
+the d4 change feature is the separate priority line and pass checks. the final build adds difficulty selection, finite days, queue counts, and a summary. these follow the remaining-work plan in the d4 readme. the controller calculates every result; the view does not keep its own score, rider list, or completion counter.
 
-The feature is reachable through menu choices 6 and 7, and the view shows whether each queue has waiting riders. `MainGame` sends actions to `GameController`; the controller owns selection, validation, scoring, and removal, while the view displays its results without keeping a copy of rider, queue, or rating state.
+one design tradeoff remains: the two linked queues share similar code. keeping their existing public types made this update smaller, but a shared queue interface would reduce duplication in a future version. arrivals remain manual. a timer, rush periods, and a graphical view are outside the final build.
 
-## Bad input survives
+## demo
 
-Blank/whitespace input, letters, the text `null`, decimals, negative numbers, out-of-range choices, and integers too large to parse all return to the menu without changing game state. End-of-input exits cleanly. Empty queues, repeated item removal, pass checks without a selection, and decisions without a selection are safe. The model rejects null queue entries, invalid constructor dependencies, invalid rider identities, and non-finite ratings. Each of these cases has a test.
+run `--demo` for fixed riders in this order:
 
-## Reflection
-
-**How did the design absorb the change?**
-
-D3 named the priority queue as the next stretch feature and assigned its implementation to Vincent and Edward. That feature is now represented by `PriorityQueue`, with integration in `GameController`, pass state in `Rider`, and priority controls/status in `MainGame`. The queue addition matched the D3 plan. The view also needed new options and feedback, which was more work than simply adding a queue class. D3 did not give a complete class-by-class change prediction.
-
-Vincent's additional D4 work strengthened `GameController` so startup respects either occupied queue, forged passes lead to bans, and a selected rider cannot be scored repeatedly. Returning riders now get a separate visit object so an earlier pass verification cannot carry over. `Rider` and `Player` gained validation, and `Main` gained a fixed demo scenario. Tests cover those changes independently of the view, alongside the existing tests. Both queue implementations and the current `MainGame` implementation were preserved during this testing pass.
-
-**Did the change cross the model/view line?**
-
-The view had to learn that there are two lines and a pass-verification action, so its displayed options changed. Eligibility, priority order, and rating decisions remain in the controller; linked nodes and mutable rider objects are not exposed to the view. The fixed scenario is assembled in `Main` and uses the same controller/view path as ordinary play. No scoring rules were copied into the console code.
-
-**What changed from the D3 plan, and why?**
-
-We completed the priority feature and deferred the timer. The test work expanded beyond the original view-test plan because priority behavior needed direct tests for forged passes, missing passes, skipping the priority line, and returning riders. `MainTest` is no longer a placeholder. An additional controller constructor accepts both queues and a random source, which lets the demo and tests start from known scenarios while retaining the existing constructors. Validation now rejects invalid rider identities and non-finite ratings before they can corrupt later game behavior.
-
-**What does not work yet?**
-
-The prototype is playable, and the current 74 tests pass. It still uses manual arrivals through choice 11 and has no finite-day completion or end-of-day summary. Difficulty selection is planned for the final build. Timer pressure, rush periods, and a graphical view are not implemented. The tests cover the documented scenarios, not every possible random play sequence.
-
-**What design change would make the next feature cheaper?**
-
-A small game-settings object could hold difficulty, arrival limits, and score adjustments. The controller could use it for decisions while the view only chooses and displays the settings. Keeping these rules in one place would make difficulty and day completion easier to add without duplicating conditions in the console menu.
-
-## Next Steps
-
-**Remaining work, in order, and owners**
-
-| Order | Item | Owner |
+| line | riders | checks |
 | --- | --- | --- |
-| 1 | Finalize finite-day completion and an end-of-day summary; review edge cases in game flow | Edward |
-| 2 | Implement the planned difficulty selection and its controller rules | Hooriah |
-| 3 | Add difficulty and day-boundary model tests | Vincent |
-| 4 | Review startup/remaining console paths and rehearse the timed demo | Vihaan |
+| priority | avery, blake, casey | real pass at 48 inches, fake pass, missing pass |
+| regular | drew, ellis, frankie | eligible rider, removable phone, height of 47 inches |
 
-These are the proposed remaining assignments; completed work is recorded separately below. The existing difficulty and bug-fixing owners are retained, and the former `MainTest` task is now a review/demo task because startup tests are implemented.
+use the [presentation guide](docs/presentation.md) for the timed demo and system diagram. the automated full-demo test intentionally serves drew out of order, then handles the other five riders correctly: **6 served, 5 correct, 1 incorrect, 83.3% accuracy, final rating 20.0** on normal difficulty.
 
-**Stretch goals**
+## contribution table
 
-Keep the implemented priority queue and commit to difficulty selection for the final build. Drop the timer and rush-period ideas from the final-build plan so the team can finish day flow, validation, and testing.
+one row per class and test file. earlier contributions are retained. final-build additions are listed explicitly.
 
-**Three-minute demo plan**
-
-Start with `--demo`. Each number below is a separate menu entry.
-
-| Time budget | Actions | Expected result |
+| file | contributors | work |
 | --- | --- | --- |
-| 0:00–0:25 | Explain both lines; enter `hello`, `-1`, and a very large integer | Invalid input returns to the menu; rating remains 5 |
-| 0:25–0:45 | `8`, `9` | Drew is accepted out of order; rating becomes -5 |
-| 0:45–1:15 | `7`, `1`, `2`, `6`, `9` | Avery is exactly 48 inches; verify the real pass and accept; rating becomes 0 |
-| 1:15–1:40 | `7`, `6`, `10`, then `7`, `6`, `10` | Reject Blake's fake pass and Casey's missing pass; rating becomes 10 |
-| 1:40–2:10 | `8`, `3`, `4`, `9` | Remove Ellis's phone and accept; rating becomes 15 |
-| 2:10–2:30 | `8`, `2`, `10`, `5` | Reject Frankie at 47 inches; rating becomes 20; show the ban list |
-| 2:30–3:00 | Show the passing JUnit run, then `12` | Explain FIFO/invalid-input coverage and exit |
+| `GameController.java` | vihaan, edward, vincent | vihaan: original controller; edward: priority integration; vincent: d4 validation, scoring and visit fixes; d5 difficulty penalties, arrival limits, completion, and decision stats |
+| `MainGame.java` | vincent, edward | initial console and controller connection; edward: priority menu; vincent: input fixes, d5 progress/summary display, arrival-limit feedback, and shared-input fix |
+| `Player.java` | edward, vincent | edward: rating model; vincent: finite-rating validation |
+| `Rider.java` | hooriah, vincent, edward | hooriah and vincent: original model/integration; edward: passes; vincent: identity and item validation |
+| `Queue.java` | hooriah, vincent | original linked fifo and integration; vincent: d5 constant-time size tracking |
+| `PriorityQueue.java` | vincent, edward | priority-line implementation; vincent: d5 constant-time size tracking |
+| `Main.java` | edward, vincent | edward: entry point; vincent: fixed demo, launch validation, and d5 difficulty options |
+| `GameSettings.java` | vincent | d5 immutable difficulty presets, penalties, and fixed-scenario day limits |
+| `GameControllerTest.java` | vihaan, edward, vincent | original controller tests and priority revisions; vincent: d4 validation, startup, selection, and duplicate-scoring regressions |
+| `PriorityControllerTest.java` | vincent | model-only pass, queue-order, safety, startup, and returning-visit tests |
+| `MainGameTest.java` | vincent, edward | input regressions and priority updates; vincent: d4 action coverage and d5 arrival-limit, summary, and input-ownership tests |
+| `MainTest.java` | vincent | startup and demo tests; d5 difficulty flags, malformed options, and complete-demo score checks |
+| `PlayerTest.java` | edward, vincent | edward: original rating tests; vincent: invalid numeric ratings |
+| `RiderTest.java` | vincent, edward | rider tests and priority additions; vincent: identity, blank-item, and missing-pass cases |
+| `QueueTest.java` | edward, vincent | edward: original tests; vincent: fifo/reuse regressions and d5 size tracking |
+| `PriorityQueueTest.java` | hooriah, vihaan, vincent | earlier priority tests; vincent: fifo/reuse regressions and d5 size tracking |
+| `DifficultyControllerTest.java` | vincent | d5 scoring in each mode, invalid settings, and priority penalties |
+| `DayControllerTest.java` | vincent | d5 day boundaries, preloaded limits, summary counters, and full-day checks |
 
-This is a three-minute speaking budget, not a claim that the team has already rehearsed it.
-
-## Attribution
-
-Division of work across D3 and D4. Earlier authors remain credited; the added D4 entries describe the changes in this update.
-
-| Class or test file | Contributors | Work |
-| --- | --- | --- |
-| `GameController.java` | Vihaan, Edward, Vincent | Vihaan: original controller; Edward: priority integration; Vincent: supplied-queue constructor, startup fix, once-per-rider scoring, fake-pass bans, and independent returning visits |
-| `MainGame.java` | Vincent, Edward | Initial console implementation and controller connection; Vincent: earlier whitespace and EOF fixes; Edward: priority menu integration |
-| `Player.java` | Edward, Vincent | Edward: original rating model; Vincent: finite-rating validation |
-| `Rider.java` | Hooriah, Vincent, Edward | Hooriah and Vincent: original rider model/integration; Edward: priority-pass changes; Vincent: identity and blank-item validation |
-| `Queue.java` | Hooriah, Vincent | Original linked FIFO queue and integration |
-| `PriorityQueue.java` | Vincent, Edward | Linked priority-line implementation |
-| `Main.java` | Edward, Vincent | Edward: original entry point; Vincent: repeatable demo scenario and launch-option validation |
-| `GameControllerTest.java` | Vihaan, Edward, Vincent | Original controller tests and priority-era revisions; Vincent: invalid input, empty actions, height boundary, item/FIFO behavior, bans, startup, dependency validation, and duplicate-scoring regressions |
-| `PriorityControllerTest.java` | Vincent | Added model-only priority scenarios for real/fake/missing passes, queue-order penalties, safety rules, startup, and returning visits |
-| `MainGameTest.java` | Vincent, Edward | Earlier input regressions and priority-menu updates; Vincent: expanded malformed-input, no-selection, item-removal, and rejection coverage |
-| `MainTest.java` | Vincent | Replaced placeholder with startup, EOF, demo integration, and invalid-launch tests |
-| `PlayerTest.java` | Edward, Vincent | Edward: original rating tests; Vincent: invalid numeric rating tests |
-| `RiderTest.java` | Vincent, Edward | Original rider tests and priority additions; Vincent: blank-item, invalid-identity, and missing-pass coverage |
-| `QueueTest.java` | Edward, Vincent | Edward: original queue tests; Vincent: interleaved FIFO, null-enqueue preservation, emptying, and reuse coverage |
-| `PriorityQueueTest.java` | Hooriah, Vihaan, Vincent | Earlier priority queue tests; Vincent: interleaved FIFO, null-enqueue preservation, emptying, and reuse coverage |
-
-Vincent also added `scripts/test.sh` and updated the run instructions, test summary, reflection, and demo plan in this README.
+vincent also added the test scripts and updated the run instructions, final-build docs, and demo guide. individual reflections belong in `writeups/`.
 
 ## GenAI Note
 
