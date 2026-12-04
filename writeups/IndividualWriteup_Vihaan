@@ -1,0 +1,25 @@
+1. What changed from the spec, and why?
+The main change involved refining the priority queue logic to properly account for the D4 difficulty settings. 
+We also had to adjust the arrival timing rules to ensure Hard mode provided a genuine challenge rather than feeling identical to Normal mode.
+
+2. What does "seperations of concerns" mean to you after this project?
+It means keeping the logic strictly away from the display. 
+The Controller should handle the rules and data processing, while the View just shows the results. 
+It prevents UI changes from breaking the core game functionality.
+
+3. Where did keeping the model and view apart pay off?
+It made testing significantly easier. 
+Because the Controller was decoupled from the GUI, 
+we could simulate entire game days and verify the scoring logic using JUnit tests without ever having to launch the application.
+
+4. What did adding your D4 feature reveal about your design - and what would you draw differently if you started over?
+It revealed that the scoring logic was becoming too centralized and bloated with conditional statements for the different difficulties. 
+If starting over, I would design the scoring rules as separate, modular classes so adding a new difficulty wouldn't require rewriting a massive chunk of the Controller.
+
+5. Where did MVC feel like overhead, and how did you handle it?
+It felt tedious having to constantly route data from the Model through the Controller just to update the View. 
+We handled this by grouping related game state data into fewer objects, which streamlined the communication between the layers.
+
+6. How did your approach to using GenAI shift across all three projects?
+I didn't really need GenAI during the beginning planning stages, as the project structure was fairly clear from the spec. 
+However, I relied on it more heavily once I started writing the code and running tests, using it to help debug errors and troubleshoot why certain test cases were failing.
