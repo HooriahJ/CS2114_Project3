@@ -2,9 +2,12 @@
 
 ## title slide
 
-papa's ziplineria  
-project 3: designing for change  
-hooriah, vihaan, edward, vincent  
+papa's ziplineria
+
+project 3: designing for change
+
+hooriah, vihaan, edward, vincent
+
 https://github.com/HooriahJ/CS2114_Project3
 
 ## slide 2: the playable game

@@ -23,7 +23,7 @@ public class GameController
     public static final String NO_ITEMS = "None";
     /** Rating gained for a correct accept/reject decision. */
     public static final double RATING_GAIN = 5.0;
-    /** Rating lost for a wrong accept/reject decision. */
+    /** normal-mode penalty; other modes use GameSettings. */
     public static final double RATING_LOSS = 10.0;
     /** Chance (0 to 1) that a new rider is actually a returning rider. */
     public static final double RETURN_CHANCE = 0.20;
@@ -455,11 +455,11 @@ public class GameController
 
     // ----------------------------------------------------------
     /**
-     * Builds a new rider and adds it to the back of the line. With probability
+     * builds a new rider and adds it to the back of the line. with probability
      * RETURN_CHANCE the rider is someone who has already been served, which
-     * gives the ban list a reason to exist.
+     * gives the ban list a reason to exist. stops at the day's arrival limit.
      *
-     * @return true if the rider was added
+     * @return true if added; false when no arrivals remain today
      */
     public boolean getNewRider()
     {
@@ -513,9 +513,9 @@ public class GameController
 
     // ----------------------------------------------------------
     /**
-     * Applies the rating consequence of the player's decision on the front
-     * rider: +RATING_GAIN if it matches correctChoice(), -RATING_LOSS if not.
-     * Scores a selected rider only once. Call before serveNextRider(), since it
+     * applies the rating consequence of the player's decision on the front
+     * rider: +RATING_GAIN if correct, or the settings' mistake penalty.
+     * scores a selected rider only once. call before serveNextRider(), since it
      * judges the selected rider. processDecision does both in order.
      *
      * @param accepted
