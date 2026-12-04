@@ -1,31 +1,35 @@
-1) What changed from the spec, and why?
+## 1) What changed from the spec, and why?
+
   Originally, we had one model class that held the queue, and nested classes for nodes to be held in the queue. This turned out to be complicated, so we split them into separate classes.
   We also started out with only one queue for the game, but later added on the priority queue to comply with assignment directions to add trivial features. This also caused us to change the 
   rating feature, where your rating could decrease for not admitting people in the priority queue first.
 
-2) What does "separation of concerns" mean to you after this project?
+## 2) What does "separation of concerns" mean to you after this project?
+
   I think separation of concerns means having one model focus on maintaining one functionality for the program. For example, rather than having a model that owns a queue and the objects in the 
   queue, you should have a separate model for just the queue and a separate model owning the objects in the queue. This can prevent unexpected changes and make it easier to catch logic errors.
 
-3) Where did keeping the model and view apart pay off?
+## 3) Where did keeping the model and view apart pay off?
+
   Keeping the model and view apart was useful when we wanted to display something to the client, but not allow them to change it. It was especially useful for displaying the rating. The 
   separation can also help avoid program crashes if the user does something to unexpectedly alter the model.
 
-4) What did adding your D4 feature reveal about your design -- and what would you draw differently if you
-started over?
+## 4) What did adding your D4 feature reveal about your design -- and what would you draw differently if you started over?
+
   When we added D4 features, they affected some functionality that was already completely and successfully implemented. We had to go back and revise code so that we could account for the new
   changes. If we started over, I think we should better plan for versatility to make it easier to account for adding new functionality, or make sure that new functionality builds off of what
   the code already does so that we are adding rather than revising.
 
 
-5) Where did MVC feel like overhead, and how did you handle it?
+## 5) Where did MVC feel like overhead, and how did you handle it?
+
   We had so many models that it was hard to keep track of which one serves what purpose. If we were to trace the flow of execution, we would be constantly going from one controller to multiple
   different model classes. Keeping track of what functions each model has was also a hassle. The best solution for this was to document the code, that way we wouldn't have to try and figure out
   what each function is doing every time we wanted to trace our code.
 
 
-6) How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each
-deliverable.)
+## 6) How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each deliverable.)
+
   Between all 3 projects, I used GenAI the most in project 2. My approach to projects 1 and 3 were focused on making sure I can understand the code and trace the flow of data on my own, 
   eliminating any confusion I may have had. I tried to do this with project 2, but the code was far too complex for me to trace on my own, so I used GenAI to ask questions about the flow of 
   data in the program. I even used this as an opportunity to catch bugs and improve the code.
